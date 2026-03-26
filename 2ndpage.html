@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1.0">
+        <title>Main Page</title>
+        <link rel="stylesheet" href="exam.css">
+    </head>
+    <body>
+    <div class="login_container">
+        <h6>walter</h6>
+        <table>
+            <tr>
+                <td>
+                    <img class='profile_image' src="uploads/walter.jpg" alt="walt profile">
+                </td>
+                <td>
+                    <h6>6</h6>
+                    <p>Posts</p>
+                </td>
+                <td>
+                    <h6>100</h6>
+                    <p>Followers</p>
+                </td>
+                <td>
+                    <h6>100</h6>
+                    <p>Following</p>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <p><b>Walter White</b></p>
+                    <p>Say My Name</p>
+                </td>
+            </tr>
+        </table>
+        <table>
+            <tr>
+                <td>
+                    <button type="submit" class="small-button">Edit Profile</button>
+                </td>
+                <td>
+                    <button type="submit" class="small-button">Share Profile</button>
+                </td>
+            </tr>
+            <tr><td><button onclick="showcontent('posts')" class="tab_button">Posts</button></td>
+            <td><button onclick="showcontent('reels')" class="tab_button">Reels</button></td></tr>
+        </table>
+
+    <div id="content_area">
+        <table>
+            <tr>
+                <td class="post_data">
+                    <img class="posts" src="uploads/jesse.png" alt="jesse">   
+                </td>
+                <td class="post_data">
+                    <img class="posts" src="uploads/saul.webp" alt="saul">
+                </td>
+                <td class="post_data">
+                    <img class="posts" src="uploads/hank.png" alt="hank">
+                </td>
+            </tr>
+            <tr>
+                <td class="post_data">
+                    <img class="posts" src="uploads/gus.png" alt="gus">
+                </td>
+                <td class="post_data">
+                    <img class="posts" src="uploads/lalo.jpg" alt="lalo">
+                </td>
+                <td class="post_data">
+                    <img class="posts" src="uploads/hector.jpg" alt="hector">
+                </td>
+            </tr>
+        </table>
+        <div class="login_footer">
+            <p>India</p>
+        </div>
+    </div>
+</div>
+</body>
+<script>
+    function showcontent(type){
+        const content_area=document.getElementById('content_area');
+        if (type === 'reels') {
+        content_area.innerHTML=`<button id="Button" type="submit" class="small-button"><b>Upload reel</b></button>`
+      }
+      else if(type==='posts') {
+        content_area.innerHTML=`
+        <table>
+            <tr>
+                <td class="post_data">
+                    <img class="posts" src="uploads/jesse.png" alt="jesse">
+                </td>
+                <td class="post_data">
+                    <img class="posts" src="uploads/saul.webp" alt="saul">
+                </td>
+                <td class="post_data">
+                    <img class="posts" src="uploads/hank.png" alt="hank">
+                </td>
+            </tr>
+            <tr>
+                <td class="post_data">
+                    <img class="posts" src="uploads/gus.png" alt="gus">
+                </td>
+                <td class="post_data">
+                    <img class="posts" src="uploads/lalo.jpg" alt="lalo">
+                </td>
+                <td class="post_data">
+                    <img class="posts" src="uploads/hector.jpg" alt="hector">
+                </td>
+            </tr>
+        </table>`;
+      }
+    }
+</script>
+</html>

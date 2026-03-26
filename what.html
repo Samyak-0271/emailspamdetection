@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width initial-scale=1">
+  <title>Tab page</title>
+  <link rel="stylesheet" href="what.css">
+</head>
+  <body>
+    <div class="tab">
+      <button class="tablinks" onmouseover="openCity(event, 'London')">London</button>
+      <button class="tablinks" onmouseover="openCity(event, 'Paris')">Paris</button>
+      <button class="tablinks" onmouseover="openCity(event, 'Tokyo')">Tokyo</button>
+    </div>
+    <div id="Home" class="tabcontent">
+     <h3>Home</h3>
+     <p>this is home page</p>
+    </div>
+    <div id="News" class="tabcontent">
+     <h3>News</h3>
+     <p>this is 2nd page</p>
+    </div>
+    <div id="Contact" class="tabcontent">
+     <h3>Contact</h3>
+     <p>this is contact page</p>
+    </div>
+    <div id="about" class="tabcontent">
+     <h3>About</h3>
+     <p>About us</p>
+    </div>
+  </body>
+  <script>
+    function openCity(evt, cityName) {
+      var i, tabcontent, tablinks;
+
+      tabcontent = document.getElementsByClassName("tabcontent");
+       for (i = 0; i < tabcontent.length; i++) {
+         tabcontent[i].style.display = "none";
+        }
+
+      tablinks = document.getElementsByClassName("tablinks");
+      for (i = 0; i < tablinks.length; i++) {
+        tablinks[i].className = tablinks[i].className.replace(" active", "");
+      }
+
+      document.getElementById(cityName).style.display = "block";
+      evt.currentTarget.className += " active";
+}
+  </script>
+</html>

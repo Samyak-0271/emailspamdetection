@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exam Form</title>
+    <link rel="stylesheet" href="exam.css">
+    <style >
+      .input-error{
+        border-color: red;
+        color: red;
+      }
+    </style>
+</head>
+<body>
+  <div class="login_container">
+    <h2><em>Instagram</em></h2>
+    <form id="Insta" action="/" method="POST">
+      <div class="input_group">
+      <input type="text" id="name" placeholder="Name" name="name">
+      <div id="nameError" style="font-size: 0.7em; color:red;"></div>
+      </div>
+      <div class="input_group">
+      <input autocomplete="off" type="text" id="Email" placeholder="Email" name="email"><br>
+      <div id="emailError" style="font-size: 0.7em; color: red;"></div>
+      </div>
+  
+      <div class="input_group">
+      <input class="input_pass" type="password" id="Pass" placeholder="Password" name="password"><br>
+      <div id="PassError" style="font-size: 0.7em; color: red;"></div>
+      </div>
+
+      <button id="Button" type="submit" class="login_button"><b>Login</b></button>
+    </form>
+    <div class="login_footer">
+      <p><a href="#">Forgot Password</a></p>
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById('Insta');
+    const emailInput = document.getElementById('Email');
+    const passInput=document.getElementById('Pass');
+    const nameInput=document.getElementById('name');
+    const namerror=document.getElementById('nameError');
+    const emailError = document.getElementById('emailError');
+    const passError=document.getElementById('PassError');
+    var btn=document.getElementById('Button');
+
+    nameInput.addEventListener('focus',function(e){
+       if(!nameInput.value) namerror.textContent="Required field";
+    });
+    nameInput.addEventListener('mouseleave',function(e){
+       if(!nameInput.value) namerror.textContent=" ";
+    });
+
+    emailInput.addEventListener('focus',function(e){
+      if(!emailInput.value) emailError.textContent="Required field";
+    });
+    emailInput.addEventListener('mouseleave',function(e){
+      if(!emailInput.value) emailError.textContent=" ";
+    });
+
+    passInput.addEventListener('focus',function(e){
+      if(!passInput.value) passError.textContent="Required field";
+    });
+    passInput.addEventListener('mouseleave',function(e){
+      if(!passInput.value) passError.textContent=" ";
+    });
+    nameInput.addEventListener('input',function(e){
+      if(nameInput.value.length<4) namerror.textContent="Name is empty";
+      else namerror.textContent="";
+    });
+    passInput.addEventListener('input',function(e){
+      if(passInput.value.length<3) passError.textContent=" Password should be 3 characters";
+      else passError.textContent="";
+    });
+    emailInput.addEventListener('input',function(e){
+      if(!emailInput.value.includes('@')||!emailInput.value.includes('.')){
+        emailError.textContent=" Invalid Email format";
+      }
+      else emailError.textContent="";
+    });
+    
+    form.addEventListener('submit', function (e) {
+      // e.preventDefault();
+
+      function valid(){
+        return (namerror.textContent===""&&emailError.textContent===""&&passError.textContent==="");
+      }
+      
+      if(valid()){  
+         window.location.href='2ndpage.html';
+      }
+      else{
+        btn.disabled=false;
+      }
+    });
+
+  </script>
+  
+</body>
+</html>
